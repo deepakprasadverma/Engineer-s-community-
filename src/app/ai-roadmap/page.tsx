@@ -45,7 +45,7 @@ const ROADMAP_TEMPLATES: Record<string, RoadmapStage[]> = {
       phase: "Phase 4 · Testing, Docker & Production Deploy",
       duration: "Weeks 10 – 12",
       topics: ["Playwright / Vitest Tests", "Docker Containers", "CI/CD Pipelines", "Observability & Performance"],
-      milestone: "Publish project on HelloEngineers Showcase and apply to internships.",
+      milestone: "Publish project on Namaste Engineer Showcase and apply to internships.",
     },
   ],
   "Frontend Developer": [
@@ -53,7 +53,7 @@ const ROADMAP_TEMPLATES: Record<string, RoadmapStage[]> = {
       phase: "Phase 1 · Layout, CSS Architecture & JS Core",
       duration: "Weeks 1 – 3",
       topics: ["Flexbox & CSS Grid Mastery", "DOM Events & Async Fetch", "TypeScript Interfaces & Generics", "Web Accessibility (WCAG)"],
-      milestone: "Recreate 3 responsive SaaS landing pages pixel-for-pixel.",
+      milestone: "Recreate 3 responsive SaaS landing pages cleanly.",
     },
     {
       phase: "Phase 2 · React & Design Systems",
@@ -85,7 +85,7 @@ const ROADMAP_TEMPLATES: Record<string, RoadmapStage[]> = {
       phase: "Phase 3 · Distributed Systems & Cloud",
       duration: "Weeks 8 – 10",
       topics: ["Docker & Multi-stage Builds", "CI/CD & Zero-downtime Deploys", "System Design Case Studies", "Load Testing"],
-      milestone: "Write a system design breakdown in HelloEngineers Discuss.",
+      milestone: "Write a system design breakdown in Namaste Engineer Discuss.",
     },
   ],
   "DevOps Engineer": [
@@ -125,7 +125,7 @@ const ROADMAP_TEMPLATES: Record<string, RoadmapStage[]> = {
       phase: "Phase 3 · MLOps & Inference Serving",
       duration: "Weeks 8 – 10",
       topics: ["FastAPI Model Serving", "Latency & Batching", "Experiment Tracking", "Dockerized Deployment"],
-      milestone: "Deploy a live AI demo and share on HelloEngineers.",
+      milestone: "Deploy a live AI demo and share on Namaste Engineer.",
     },
   ],
 };
@@ -154,10 +154,9 @@ export default function AIRoadmapPage() {
       subtitle="Get a personalized, step-by-step learning and project roadmap tailored to your target engineering role."
     >
       <div className="grid gap-8 lg:grid-cols-12 items-start">
-        {/* Generator Form */}
         <form
           onSubmit={handleGenerate}
-          className="rounded-2xl border border-border bg-card p-6 lg:col-span-5"
+          className="min-w-0 rounded-2xl border border-border bg-card p-6 lg:col-span-5"
         >
           <div className="mb-5 flex items-center gap-2 text-sm font-bold text-primary">
             <Sparkles className="h-4 w-4" />
@@ -232,8 +231,7 @@ export default function AIRoadmapPage() {
           </div>
         </form>
 
-        {/* Generated Roadmap */}
-        <div className="space-y-4 lg:col-span-7">
+        <div className="min-w-0 space-y-4 lg:col-span-7">
           {generated && (
             <>
               <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
@@ -243,7 +241,8 @@ export default function AIRoadmapPage() {
                       {role} Roadmap
                     </h2>
                     <p className="text-xs text-muted-foreground">
-                      Tailored for <span className="capitalize font-semibold">{level}</span>{" "}
+                      Tailored for{" "}
+                      <span className="font-semibold capitalize">{level}</span>{" "}
                       level · Starting from: {skills || "Scratch"}
                     </p>
                   </div>

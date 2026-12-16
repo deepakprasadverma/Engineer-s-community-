@@ -4,22 +4,27 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowBigUp, MessageSquare, Plus, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { DISCUSSIONS_LIST, DiscussionItem } from "@/data/community";
+import { useCommunity } from "@/context/CommunityContext";
+import { DiscussionItem } from "@/data/community";
 
 const SORTS = ["Latest", "Most Votes", "Unanswered"] as const;
 const CATEGORIES = ["All", "Questions", "Resources", "Showcase", "Interview"] as const;
 
 export default function DiscussPage() {
-  const [discussions, setDiscussions] =
-    useState<DiscussionItem[]>(DISCUSSIONS_LIST);
+  const {
+    discussions,
+    addDiscussion,
+    toggleUpvoteDiscussion,
+    upvotedDiscussionIds,
+  } = useCommunity();
   const [sortBy, setSortBy] = useState<(typeof SORTS)[number]>("Latest");
   const [category, setCategory] =
     useState<(typeof CATEGORIES)[number]>("All");
-  const [upvoted, setUpvoted] = useState<Record<string, boolean>>({});
   const [showModal, setShowModal] = useState(false);
 
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const [author, setAuthor] = useState("");
   const [newCategory, setNewCategory] =
     useState<DiscussionItem["category"]>("Questions");
 
@@ -38,29 +43,23 @@ export default function DiscussPage() {
   const handlePost = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !body.trim()) return;
-    const next: DiscussionItem = {
-      id: `disc-${Date.now()}`,
-      title: title.trim(),
-      body: body.trim(),
-      author: "You",
-      authorUsername: "priyanshu",
-      college: "HelloEngineers",
+    addDiscussion({
+      title,
+      body,
+      author: author || "Community Engineer",
+      college: "Namaste Engineer",
       category: newCategory,
-      tags: [newCategory],
-      votes: 1,
-      replies: 0,
-      createdAt: "Just now",
-    };
-    setDiscussions([next, ...discussions]);
+    });
     setTitle("");
     setBody("");
+    setAuthor("");
     setShowModal(false);
   };
 
   return (
     <AppShell
       title="Community Discussions"
-      subtitle="Ask questions, share interview experiences, and discuss DSA, backend architecture, and careers."
+      subtitle="Ask questions, share interview experiences, and discuss engineering architecture on Namaste Engineer."
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap gap-2">
@@ -80,7 +79,7 @@ export default function DiscussPage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {SORTS.map((s) => (
             <button
               key={s}
@@ -109,7 +108,7 @@ export default function DiscussPage() {
 
       <div className="space-y-3">
         {filtered.map((item) => {
-          const isUp = !!upvoted[item.id];
+          const isUp = !!upvotedDiscussionIds[item.id];
           return (
             <div
               key={item.id}
@@ -117,9 +116,7 @@ export default function DiscussPage() {
             >
               <button
                 type="button"
-                onClick={() =>
-                  setUpvoted((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
-                }
+                onClick={() => toggleUpvoteDiscussion(item.id)}
                 className={`flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-xl border text-xs font-bold transition-colors ${
                   isUp
                     ? "border-primary bg-primary/10 text-primary"
@@ -127,7 +124,7 @@ export default function DiscussPage() {
                 }`}
               >
                 <ArrowBigUp className={`h-4 w-4 ${isUp ? "fill-primary" : ""}`} />
-                <span>{item.votes + (isUp ? 1 : 0)}</span>
+                <span>{item.votes}</span>
               </button>
 
               <div className="min-w-0 flex-1">
@@ -190,23 +187,37 @@ export default function DiscussPage() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <form onSubmit={handlePost} className="mt-4 space-y-4">
-              <div>
-                <label className="mb-1 block text-xs font-semibold">
-                  Category
-                </label>
-                <select
-                  value={newCategory}
-                  onChange={(e) =>
-                    setNewCategory(e.target.value as DiscussionItem["category"])
-                  }
-                  className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-                >
-                  <option value="Questions">Questions</option>
-                  <option value="Resources">Resources</option>
-                  <option value="Showcase">Showcase</option>
-                  <option value="Interview">Interview</option>
-                </select>
+            <form onSubmit={handlePost} className="mt-4 space-y-3.5">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold">
+                    Category
+                  </label>
+                  <select
+                    value={newCategory}
+                    onChange={(e) =>
+                      setNewCategory(e.target.value as DiscussionItem["category"])
+                    }
+                    className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  >
+                    <option value="Questions">Questions</option>
+                    <option value="Resources">Resources</option>
+                    <option value="Showcase">Showcase</option>
+                    <option value="Interview">Interview</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    value={author}
+                    onChange={(e) => setAuthor(e.target.value)}
+                    placeholder="Engineer name"
+                    className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+                  />
+                </div>
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold">Title</label>
@@ -220,7 +231,9 @@ export default function DiscussPage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold">Details</label>
+                <label className="mb-1 block text-xs font-semibold">
+                  Details
+                </label>
                 <textarea
                   rows={4}
                   required

@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { PROJECTS_LIST, ProjectItem } from "@/data/community";
+import { useCommunity } from "@/context/CommunityContext";
 
 const STACK_CHIPS = [
   "All",
@@ -25,14 +25,16 @@ const STACK_CHIPS = [
 ];
 
 export default function ProjectsPage() {
-  const [projects, setProjects] = useState<ProjectItem[]>(PROJECTS_LIST);
+  const { projects, addProject, toggleStarProject, starredProjectIds } =
+    useCommunity();
   const [selectedChip, setSelectedChip] = useState("All");
   const [lookingForTeamOnly, setLookingForTeamOnly] = useState(false);
-  const [starredIds, setStarredIds] = useState<Record<string, boolean>>({});
   const [showModal, setShowModal] = useState(false);
 
   const [newTitle, setNewTitle] = useState("");
   const [newTagline, setNewTagline] = useState("");
+  const [newAuthor, setNewAuthor] = useState("");
+  const [newCollege, setNewCollege] = useState("");
   const [newTags, setNewTags] = useState("Next.js, TypeScript");
   const [newLooking, setNewLooking] = useState(true);
 
@@ -46,43 +48,32 @@ export default function ProjectsPage() {
     });
   }, [projects, selectedChip, lookingForTeamOnly]);
 
-  const toggleStar = (id: string) => {
-    setStarredIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || !newTagline.trim()) return;
-    const item: ProjectItem = {
-      id: `proj-${Date.now()}`,
-      title: newTitle.trim(),
-      tagline: newTagline.trim(),
-      author: "You (Builder)",
-      authorUsername: "priyanshu",
-      college: "HelloEngineers Community",
+    addProject({
+      title: newTitle,
+      tagline: newTagline,
+      author: newAuthor || "Namaste Engineer Builder",
+      college: newCollege || "Namaste Engineer Community",
       tags: newTags
         .split(",")
         .map((t) => t.trim())
         .filter(Boolean),
       lookingForTeam: newLooking,
-      stars: 1,
-      comments: 0,
-      category: "Community",
-      repoUrl: "https://github.com",
-      liveUrl: "https://helloengineers.in",
-    };
-    setProjects([item, ...projects]);
+    });
     setNewTitle("");
     setNewTagline("");
+    setNewAuthor("");
+    setNewCollege("");
     setShowModal(false);
   };
 
   return (
     <AppShell
       title="Showcase Projects"
-      subtitle="Show the world what you've built, gather peer feedback, and recruit hackathon or open-source teammates."
+      subtitle="Show the Namaste Engineer community what you've built, gather peer feedback, and recruit teammates."
     >
-      {/* Top Controls */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           {STACK_CHIPS.map((chip) => (
@@ -124,13 +115,12 @@ export default function ProjectsPage() {
       </div>
 
       <p className="mb-4 text-xs font-medium text-muted-foreground">
-        Showing {filtered.length} project{filtered.length === 1 ? "" : "s"}
+        Showing {filtered.length} live project{filtered.length === 1 ? "" : "s"}
       </p>
 
-      {/* Projects Grid */}
       <div className="grid gap-5 md:grid-cols-2">
         {filtered.map((project) => {
-          const isStarred = !!starredIds[project.id];
+          const isStarred = !!starredProjectIds[project.id];
           return (
             <div
               key={project.id}
@@ -182,7 +172,7 @@ export default function ProjectsPage() {
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => toggleStar(project.id)}
+                    onClick={() => toggleStarProject(project.id)}
                     className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
                       isStarred
                         ? "border-amber-400 bg-amber-500/10 text-amber-600"
@@ -194,7 +184,7 @@ export default function ProjectsPage() {
                         isStarred ? "fill-amber-500 text-amber-500" : ""
                       }`}
                     />
-                    {project.stars + (isStarred ? 1 : 0)}
+                    {project.stars}
                   </button>
 
                   <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
@@ -208,7 +198,7 @@ export default function ProjectsPage() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                   >
-                    Demo
+                    Repo
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
@@ -218,7 +208,6 @@ export default function ProjectsPage() {
         })}
       </div>
 
-      {/* Modal for New Project */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-xl">
@@ -235,7 +224,7 @@ export default function ProjectsPage() {
               </button>
             </div>
 
-            <form onSubmit={handleCreate} className="mt-4 space-y-4">
+            <form onSubmit={handleCreate} className="mt-4 space-y-3.5">
               <div>
                 <label className="mb-1 block text-xs font-semibold text-foreground">
                   Project Title
@@ -248,6 +237,33 @@ export default function ProjectsPage() {
                   placeholder="e.g. CampusRide — Peer Carpool App"
                   className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus:border-primary focus:outline-none"
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-foreground">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    value={newAuthor}
+                    onChange={(e) => setNewAuthor(e.target.value)}
+                    placeholder="Builder name"
+                    className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus:border-primary focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-foreground">
+                    College
+                  </label>
+                  <input
+                    type="text"
+                    value={newCollege}
+                    onChange={(e) => setNewCollege(e.target.value)}
+                    placeholder="College name"
+                    className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus:border-primary focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div>

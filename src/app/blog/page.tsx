@@ -6,7 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BLOG_ARTICLES } from "@/data/community";
 
-const CATEGORIES = ["All", "Engineering Careers", "Hackathons", "Community", "Backend"] as const;
+const CATEGORIES = ["All", "Engineering Careers", "Frontend", "Hackathons", "Backend"] as const;
 
 export default function BlogPage() {
   const [search, setSearch] = useState("");
@@ -35,10 +35,10 @@ export default function BlogPage() {
               Knowledge Hub
             </span>
             <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-              HelloEngineers Blog
+              Namaste Engineer Blog
             </h1>
             <p className="mt-1.5 text-sm text-muted-foreground">
-              80+ Articles · 5+ Authors · 20+ Engineering Topics
+              Engineering guides, career playbooks, and architecture deep dives
             </p>
           </div>
         </div>
@@ -96,7 +96,11 @@ export default function BlogPage() {
                 </p>
               </div>
               <div className="mt-5 border-t border-border pt-3 text-xs text-muted-foreground">
-                By <span className="font-semibold text-foreground">{article.author}</span> · {article.publishedAt}
+                By{" "}
+                <span className="font-semibold text-foreground">
+                  {article.author}
+                </span>{" "}
+                · {article.publishedAt}
               </div>
             </article>
           ))}

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   Activity,
@@ -5,6 +7,7 @@ import {
   Briefcase,
   Code2,
   Crown,
+  Database,
   MapPin,
   MessageSquare,
   Trophy,
@@ -15,12 +18,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BrandLogo } from "@/components/BrandLogo";
 import { UserAvatar } from "@/components/UserAvatar";
-import {
-  CAMPUS_AMBASSADORS,
-  COMMUNITY_STATS,
-  LATEST_OPPORTUNITIES,
-  LEADERBOARD_USERS,
-} from "@/data/community";
+import { useCommunity } from "@/context/CommunityContext";
 
 const FEATURES = [
   {
@@ -97,7 +95,9 @@ function getRankVisuals(rank: number) {
 }
 
 export default function HomePage() {
-  const marqueeUsers = [...LEADERBOARD_USERS, ...LEADERBOARD_USERS];
+  const { engineers, jobs, ambassadors, stats } = useCommunity();
+  const marqueeUsers =
+    engineers.length >= 4 ? [...engineers, ...engineers] : engineers;
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
@@ -109,7 +109,7 @@ export default function HomePage() {
           <div className="animate-slide-up">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-medium text-primary">
               <MapPin className="h-3.5 w-3.5" />
-              India&apos;s engineering community
+              India&apos;s engineering community · Namaste Engineer
             </span>
 
             <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-foreground xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
@@ -118,9 +118,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Connect with engineers across India. Share projects, find your
-              team, compete in hackathons, and land your next opportunity —
-              all in one place.
+              Connect with engineers across India on Namaste Engineer. Share
+              projects, find your team, compete in hackathons, and land your
+              next opportunity — all in one place.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -195,7 +195,7 @@ export default function HomePage() {
                 LIVE LEADERBOARD
               </span>
               <span className="text-sm text-muted-foreground">
-                Top engineers on HelloEngineers right now
+                Top engineers on Namaste Engineer right now
               </span>
             </div>
 
@@ -208,56 +208,82 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="marquee-wrapper mt-8 overflow-hidden">
-            <div className="marquee-track gap-4 px-4">
-              {marqueeUsers.map((user, idx) => {
-                const visuals = getRankVisuals(user.rank);
-                return (
-                  <Link
-                    key={`${user.username}-${idx}`}
-                    href={`/u/${user.username}`}
-                    className={`w-[205px] shrink-0 rounded-xl border ${visuals.cardBorder} bg-card p-5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-glow-sm`}
-                  >
-                    <div className="flex items-center justify-center gap-1 text-xs font-bold text-muted-foreground">
-                      {user.rank <= 3 && (
-                        <Crown className={`h-3.5 w-3.5 ${visuals.crownColor}`} />
-                      )}
-                      <span>#{user.rank}</span>
-                    </div>
-
-                    <div className="mt-3 flex justify-center">
-                      <UserAvatar
-                        name={user.name}
-                        avatarText={user.avatarText}
-                        avatarBg={user.avatarBg}
-                        isBrand={user.isBrand}
-                        size="lg"
-                        ringClass={visuals.ringClass}
-                      />
-                    </div>
-
-                    <h3 className="mt-3 truncate text-sm font-bold text-foreground">
-                      {user.name}
-                    </h3>
-                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                      {user.college}
-                    </p>
-
-                    <div className="mt-3">
-                      <span className="inline-block rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                        Lv {user.level}
-                      </span>
-                    </div>
-
-                    <div className="mt-2.5 flex items-center justify-center gap-1 text-xs font-bold text-amber-600">
-                      <Zap className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                      <span>{user.xp.toLocaleString()} XP</span>
-                    </div>
-                  </Link>
-                );
-              })}
+          {engineers.length === 0 ? (
+            <div className="mx-auto mt-8 max-w-2xl px-4 text-center">
+              <div className="rounded-xl border border-dashed border-border bg-card p-8">
+                <p className="text-sm font-medium text-muted-foreground">
+                  No engineers added yet. Feed real engineers to populate the
+                  live leaderboard.
+                </p>
+                <Link
+                  href="/data-feed"
+                  className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground"
+                >
+                  <Database className="h-3.5 w-3.5" />
+                  Feed Live Data
+                </Link>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="marquee-wrapper mt-8 overflow-hidden">
+              <div
+                className={
+                  engineers.length >= 4
+                    ? "marquee-track gap-4 px-4"
+                    : "mx-auto flex max-w-7xl flex-wrap justify-center gap-4 px-4"
+                }
+              >
+                {marqueeUsers.map((user, idx) => {
+                  const visuals = getRankVisuals(user.rank);
+                  return (
+                    <Link
+                      key={`${user.username}-${idx}`}
+                      href={`/u/${user.username}`}
+                      className={`w-[205px] shrink-0 rounded-xl border ${visuals.cardBorder} bg-card p-5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-glow-sm`}
+                    >
+                      <div className="flex items-center justify-center gap-1 text-xs font-bold text-muted-foreground">
+                        {user.rank <= 3 && (
+                          <Crown
+                            className={`h-3.5 w-3.5 ${visuals.crownColor}`}
+                          />
+                        )}
+                        <span>#{user.rank}</span>
+                      </div>
+
+                      <div className="mt-3 flex justify-center">
+                        <UserAvatar
+                          name={user.name}
+                          avatarText={user.avatarText}
+                          avatarBg={user.avatarBg}
+                          isBrand={user.isBrand}
+                          size="lg"
+                          ringClass={visuals.ringClass}
+                        />
+                      </div>
+
+                      <h3 className="mt-3 truncate text-sm font-bold text-foreground">
+                        {user.name}
+                      </h3>
+                      <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                        {user.college}
+                      </p>
+
+                      <div className="mt-3">
+                        <span className="inline-block rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                          Lv {user.level}
+                        </span>
+                      </div>
+
+                      <div className="mt-2.5 flex items-center justify-center gap-1 text-xs font-bold text-amber-600">
+                        <Zap className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                        <span>{user.xp.toLocaleString()} XP</span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* 4. Opportunities & Leaders */}
@@ -271,8 +297,7 @@ export default function HomePage() {
               Opportunities &amp; Leaders
             </h2>
             <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-              Fresh jobs and the students leading the way, updated as they
-              happen.
+              Real jobs and community leaders updated live as data is fed.
             </p>
           </div>
 
@@ -297,45 +322,59 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="space-y-3">
-                {LATEST_OPPORTUNITIES.slice(0, 5).map((job) => (
+              {jobs.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
+                  <p className="text-sm text-muted-foreground">
+                    No job opportunities posted yet.
+                  </p>
                   <Link
-                    key={job.id}
-                    href={`/jobs?highlight=${job.id}`}
-                    className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-glow-sm"
+                    href="/jobs"
+                    className="mt-3 inline-flex text-xs font-semibold text-primary hover:underline"
                   >
-                    <div className="flex min-w-0 items-center gap-3.5">
-                      {job.isHelloEngineers ? (
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background">
-                          <BrandLogo size={34} />
-                        </div>
-                      ) : (
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-sm font-bold text-muted-foreground">
-                          {job.monogram}
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <h4 className="truncate text-sm font-bold text-foreground">
-                          {job.title}
-                        </h4>
-                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                          {job.company} · {job.location}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span
-                      className={
-                        job.type === "REMOTE"
-                          ? "shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-foreground"
-                          : "shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700"
-                      }
-                    >
-                      {job.type}
-                    </span>
+                    Post an opportunity →
                   </Link>
-                ))}
-              </div>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {jobs.slice(0, 5).map((job) => (
+                    <Link
+                      key={job.id}
+                      href={`/jobs?highlight=${job.id}`}
+                      className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-glow-sm"
+                    >
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        {job.isBrandFeatured ? (
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-background">
+                            <BrandLogo size={34} />
+                          </div>
+                        ) : (
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-sm font-bold text-muted-foreground">
+                            {job.monogram}
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <h4 className="truncate text-sm font-bold text-foreground">
+                            {job.title}
+                          </h4>
+                          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                            {job.company} · {job.location}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span
+                        className={
+                          job.type === "REMOTE"
+                            ? "shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-foreground"
+                            : "shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700"
+                        }
+                      >
+                        {job.type}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Right Column: Campus Ambassadors */}
@@ -359,48 +398,54 @@ export default function HomePage() {
               </div>
 
               <div className="overflow-hidden rounded-xl border border-border bg-card">
-                <div className="divide-y divide-border">
-                  {CAMPUS_AMBASSADORS.map((ambassador) => (
-                    <Link
-                      key={ambassador.username}
-                      href={`/u/${ambassador.username}`}
-                      className="flex items-center justify-between gap-3 p-4 transition-colors hover:bg-muted/30"
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <Crown
-                          className={`h-4 w-4 shrink-0 ${
-                            ambassador.rank === 1
-                              ? "text-amber-500"
-                              : "text-slate-400"
-                          }`}
-                        />
-                        <UserAvatar
-                          name={ambassador.name}
-                          avatarText={ambassador.avatarText}
-                          avatarBg={ambassador.avatarBg}
-                          size="sm"
-                        />
-                        <div className="min-w-0">
-                          <h4 className="truncate text-sm font-bold text-foreground">
-                            {ambassador.name}
-                          </h4>
-                          <p className="truncate text-xs text-muted-foreground">
-                            {ambassador.college}
-                          </p>
+                {ambassadors.length === 0 ? (
+                  <div className="p-6 text-center text-xs text-muted-foreground">
+                    No campus ambassadors yet. Apply below to lead your campus.
+                  </div>
+                ) : (
+                  <div className="divide-y divide-border">
+                    {ambassadors.slice(0, 4).map((ambassador) => (
+                      <Link
+                        key={ambassador.username}
+                        href={`/u/${ambassador.username}`}
+                        className="flex items-center justify-between gap-3 p-4 transition-colors hover:bg-muted/30"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <Crown
+                            className={`h-4 w-4 shrink-0 ${
+                              ambassador.rank === 1
+                                ? "text-amber-500"
+                                : "text-slate-400"
+                            }`}
+                          />
+                          <UserAvatar
+                            name={ambassador.name}
+                            avatarText={ambassador.avatarText}
+                            avatarBg={ambassador.avatarBg}
+                            size="sm"
+                          />
+                          <div className="min-w-0">
+                            <h4 className="truncate text-sm font-bold text-foreground">
+                              {ambassador.name}
+                            </h4>
+                            <p className="truncate text-xs text-muted-foreground">
+                              {ambassador.college}
+                            </p>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="shrink-0 text-right">
-                        <div className="text-sm font-bold text-amber-600">
-                          {ambassador.points}
+                        <div className="shrink-0 text-right">
+                          <div className="text-sm font-bold text-amber-600">
+                            {ambassador.points}
+                          </div>
+                          <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                            PTS
+                          </div>
                         </div>
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          PTS
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
 
                 <Link
                   href="/ambassador/leaderboard"
@@ -414,11 +459,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. Stats Strip */}
+        {/* 5. Live Stats Strip (Computed from real community store) */}
         <section className="border-y border-border bg-muted/30 py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-3 gap-6 text-center sm:grid-cols-5 lg:grid-cols-9">
-              {COMMUNITY_STATS.map((stat) => (
+              {stats.map((stat) => (
                 <div key={stat.label}>
                   <div className="font-display text-2xl font-extrabold text-primary sm:text-3xl">
                     {stat.value}
@@ -439,7 +484,7 @@ export default function HomePage() {
           </h2>
           <p className="mt-3 text-sm text-muted-foreground sm:text-base">
             Join engineers across India already building their reputation on
-            HelloEngineers.
+            Namaste Engineer.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -450,10 +495,11 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/login"
-              className="inline-flex h-12 items-center rounded-lg border border-border bg-background px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted/60"
+              href="/data-feed"
+              className="inline-flex h-12 items-center gap-2 rounded-lg border border-border bg-background px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted/60"
             >
-              Sign In
+              <Database className="h-4 w-4 text-primary" />
+              Feed Real Data
             </Link>
           </div>
         </section>

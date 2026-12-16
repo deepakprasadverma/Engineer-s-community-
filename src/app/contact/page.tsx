@@ -10,7 +10,7 @@ export default function ContactPage() {
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
           <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Contact HelloEngineers
+            Contact Namaste Engineer
           </h1>
           <p className="mt-3 text-sm text-muted-foreground sm:text-base">
             Questions about partnerships, campus chapters, recruiter accounts,
@@ -26,18 +26,18 @@ export default function ContactPage() {
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
               <a
-                href="mailto:support@helloengineers.in"
+                href="mailto:support@namasteengineer.in"
                 className="font-medium text-primary hover:underline"
               >
-                support@helloengineers.in
+                support@namasteengineer.in
               </a>
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
               <a
-                href="mailto:hello@helloengineers.in"
+                href="mailto:hello@namasteengineer.in"
                 className="hover:underline"
               >
-                hello@helloengineers.in
+                hello@namasteengineer.in
               </a>
             </p>
           </div>
@@ -57,10 +57,13 @@ export default function ContactPage() {
 
           <div className="rounded-xl border border-border bg-card p-6">
             <MapPin className="h-5 w-5 text-primary" />
-            <h2 className="mt-3 text-sm font-bold text-foreground">Location</h2>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Noida, Uttar Pradesh, India
+            <h2 className="mt-3 text-sm font-bold text-foreground">
+              Designed By
+            </h2>
+            <p className="mt-1 text-xs font-medium text-foreground">
+              Spark Digital Architecture
             </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">India</p>
           </div>
         </div>
       </main>

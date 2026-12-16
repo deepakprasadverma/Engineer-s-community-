@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Database } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 export function Navbar() {
@@ -9,12 +9,19 @@ export function Navbar() {
         <Link
           href="/"
           className="inline-flex items-center focus:outline-none"
-          aria-label="HelloEngineers Home"
+          aria-label="Namaste Engineer Home"
         >
-          <BrandLogo size={40} />
+          <BrandLogo size={40} showWordmark />
         </Link>
 
-        <nav className="flex items-center gap-4 sm:gap-6">
+        <nav className="flex items-center gap-3 sm:gap-5">
+          <Link
+            href="/data-feed"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          >
+            <Database className="h-3.5 w-3.5 text-primary" />
+            Feed Data
+          </Link>
           <Link
             href="/login"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"

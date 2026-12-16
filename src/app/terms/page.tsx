@@ -14,7 +14,7 @@ export default function TermsPage() {
         </p>
         <div className="mt-8 space-y-5 text-sm leading-relaxed text-muted-foreground">
           <p>
-            By creating an account on HelloEngineers, you agree to share
+            By creating an account on Namaste Engineer, you agree to share
             authentic project work, uphold respectful peer discussions, and
             represent your skills and academic affiliation honestly.
           </p>
@@ -25,10 +25,10 @@ export default function TermsPage() {
           <p>
             Questions regarding these terms may be directed to{" "}
             <a
-              href="mailto:support@helloengineers.in"
+              href="mailto:support@namasteengineer.in"
               className="text-primary hover:underline"
             >
-              support@helloengineers.in
+              support@namasteengineer.in
             </a>
             .
           </p>

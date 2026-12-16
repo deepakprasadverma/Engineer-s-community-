@@ -1,8 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Briefcase, Heart, MapPin, Users } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { COMMUNITY_STATS } from "@/data/community";
+import { useCommunity } from "@/context/CommunityContext";
 
 const VALUES = [
   {
@@ -32,6 +34,8 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
+  const { stats } = useCommunity();
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
@@ -39,14 +43,15 @@ export default function AboutPage() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="inline-flex rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1 text-xs font-semibold text-primary">
-            About HelloEngineers
+            About Namaste Engineer
           </span>
           <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
             Empowering India&apos;s next generation of engineers
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
-            HelloEngineers brings together engineering students, builders,
-            campus ambassadors, and hiring teams in one focused community.
+            Namaste Engineer brings together engineering students, builders,
+            campus ambassadors, and hiring teams in one focused community —
+            designed by Spark Digital Architecture.
           </p>
         </div>
 
@@ -74,7 +79,7 @@ export default function AboutPage() {
 
         <div className="mt-14 rounded-2xl border border-border bg-muted/30 p-8">
           <div className="grid grid-cols-3 gap-6 text-center sm:grid-cols-5">
-            {COMMUNITY_STATS.slice(0, 5).map((s) => (
+            {stats.slice(0, 5).map((s) => (
               <div key={s.label}>
                 <div className="font-display text-2xl font-extrabold text-primary">
                   {s.value}
@@ -92,7 +97,7 @@ export default function AboutPage() {
             href="/signup"
             className="inline-flex h-12 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
           >
-            Join the Community
+            Join Namaste Engineer
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

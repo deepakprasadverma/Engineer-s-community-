@@ -1,27 +1,50 @@
+"use client";
+
+import React from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { useParams } from "next/navigation";
 import { ArrowLeft, Award, Code2, MessageSquare, Zap } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { UserAvatar } from "@/components/UserAvatar";
-import { LEADERBOARD_USERS, PROJECTS_LIST } from "@/data/community";
+import { useCommunity } from "@/context/CommunityContext";
 
-export function generateStaticParams() {
-  return LEADERBOARD_USERS.map((u) => ({ username: u.username }));
-}
+export default function UserProfilePage() {
+  const params = useParams<{ username: string }>();
+  const username = params?.username ?? "";
+  const { engineers, projects } = useCommunity();
 
-export default async function UserProfilePage({
-  params,
-}: {
-  params: Promise<{ username: string }>;
-}) {
-  const { username } = await params;
-  const user = LEADERBOARD_USERS.find((u) => u.username === username);
+  const user = engineers.find((u) => u.username === username);
 
   if (!user) {
-    notFound();
+    return (
+      <AppShell>
+        <div className="rounded-2xl border border-border bg-card p-10 text-center">
+          <h1 className="font-display text-2xl font-bold text-foreground">
+            Engineer profile not found
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            This profile may have been cleared or hasn&apos;t been added yet.
+          </p>
+          <div className="mt-6 flex justify-center gap-3">
+            <Link
+              href="/leaderboard"
+              className="inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-semibold"
+            >
+              View Leaderboard
+            </Link>
+            <Link
+              href="/data-feed"
+              className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"
+            >
+              Feed Engineer Data
+            </Link>
+          </div>
+        </div>
+      </AppShell>
+    );
   }
 
-  const userProjects = PROJECTS_LIST.filter(
+  const userProjects = projects.filter(
     (p) => p.authorUsername === user.username
   );
 

@@ -12,11 +12,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { UserAvatar } from "@/components/UserAvatar";
-import {
-  DISCUSSIONS_LIST,
-  LEADERBOARD_USERS,
-  PROJECTS_LIST,
-} from "@/data/community";
+import { useCommunity } from "@/context/CommunityContext";
 
 const TABS = ["Discover", "Engineers", "Projects", "Discussions", "Teams"] as const;
 const TECH_STACKS = [
@@ -31,43 +27,14 @@ const TECH_STACKS = [
   "PostgreSQL",
 ];
 
-const TEAMS = [
-  {
-    id: "bharat-build-squad",
-    name: "BharatBuild AI Squad",
-    lead: "Priyanshu",
-    college: "JSS Academy of Technical Education",
-    needed: ["Backend Engineer", "UI/UX Designer"],
-    stack: ["Next.js", "TypeScript", "PostgreSQL"],
-    members: "3 / 4",
-  },
-  {
-    id: "algolens-core",
-    name: "AlgoLens Contributors",
-    lead: "Rudrakshi",
-    college: "LNMIIT",
-    needed: ["Frontend React Dev"],
-    stack: ["React", "Python", "FastAPI"],
-    members: "2 / 4",
-  },
-  {
-    id: "kubeguard-infra",
-    name: "KubeGuard OSS",
-    lead: "Dheeraj",
-    college: "Galgotias University",
-    needed: ["Go Developer", "Docs Writer"],
-    stack: ["Go", "Docker", "Kubernetes"],
-    members: "2 / 3",
-  },
-];
-
 export default function ExplorePage() {
+  const { engineers, projects, discussions, teams } = useCommunity();
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>("Discover");
   const [search, setSearch] = useState("");
   const [selectedStack, setSelectedStack] = useState("All");
 
   const filteredEngineers = useMemo(() => {
-    return LEADERBOARD_USERS.filter((u) => {
+    return engineers.filter((u) => {
       const matchesSearch =
         !search.trim() ||
         u.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -78,10 +45,10 @@ export default function ExplorePage() {
         u.skills.some((s) => s.toLowerCase() === selectedStack.toLowerCase());
       return matchesSearch && matchesStack;
     });
-  }, [search, selectedStack]);
+  }, [engineers, search, selectedStack]);
 
   const filteredProjects = useMemo(() => {
-    return PROJECTS_LIST.filter((p) => {
+    return projects.filter((p) => {
       const matchesSearch =
         !search.trim() ||
         p.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -91,14 +58,13 @@ export default function ExplorePage() {
         p.tags.some((t) => t.toLowerCase() === selectedStack.toLowerCase());
       return matchesSearch && matchesStack;
     });
-  }, [search, selectedStack]);
+  }, [projects, search, selectedStack]);
 
   return (
     <AppShell
       title="Explore Engineers & Builders"
-      subtitle="Discover trending engineers, open-source projects, active teams, and community discussions across India."
+      subtitle="Discover live engineers, projects, teams, and discussions on Namaste Engineer."
     >
-      {/* Search + Stack Filter */}
       <div className="mb-6 space-y-4">
         <div className="relative max-w-xl">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -112,7 +78,7 @@ export default function ExplorePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-muted-foreground mr-1">
+          <span className="mr-1 text-xs font-semibold text-muted-foreground">
             Popular Tech Stacks:
           </span>
           {TECH_STACKS.map((stack) => (
@@ -132,7 +98,6 @@ export default function ExplorePage() {
         </div>
       </div>
 
-      {/* Tabs */}
       <div className="mb-8 flex flex-wrap gap-2 border-b border-border pb-3">
         {TABS.map((tab) => (
           <button
@@ -150,11 +115,10 @@ export default function ExplorePage() {
         ))}
       </div>
 
-      {/* Tab Content */}
       {(activeTab === "Discover" || activeTab === "Engineers") && (
         <section className="mb-12">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-foreground flex items-center gap-2">
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground">
               <Users className="h-5 w-5 text-primary" />
               Trending Engineers ({filteredEngineers.length})
             </h2>
@@ -213,7 +177,7 @@ export default function ExplorePage() {
       {(activeTab === "Discover" || activeTab === "Projects") && (
         <section className="mb-12">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-foreground flex items-center gap-2">
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground">
               <Code2 className="h-5 w-5 text-primary" />
               Featured Projects ({filteredProjects.length})
             </h2>
@@ -274,9 +238,9 @@ export default function ExplorePage() {
       {(activeTab === "Discover" || activeTab === "Discussions") && (
         <section className="mb-12">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-foreground flex items-center gap-2">
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground">
               <MessageSquare className="h-5 w-5 text-primary" />
-              Active Discussions
+              Active Discussions ({discussions.length})
             </h2>
             <Link
               href="/discuss"
@@ -286,7 +250,7 @@ export default function ExplorePage() {
             </Link>
           </div>
           <div className="grid gap-3">
-            {DISCUSSIONS_LIST.slice(0, 3).map((d) => (
+            {discussions.slice(0, 3).map((d) => (
               <Link
                 key={d.id}
                 href="/discuss"
@@ -311,12 +275,12 @@ export default function ExplorePage() {
 
       {(activeTab === "Discover" || activeTab === "Teams") && (
         <section>
-          <h2 className="mb-4 font-display text-lg font-bold text-foreground flex items-center gap-2">
+          <h2 className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-foreground">
             <Briefcase className="h-5 w-5 text-primary" />
-            Teams Recruiting Builders
+            Teams Recruiting Builders ({teams.length})
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            {TEAMS.map((team) => (
+            {teams.map((team) => (
               <div
                 key={team.id}
                 className="rounded-xl border border-border bg-card p-5"

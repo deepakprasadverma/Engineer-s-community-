@@ -12,9 +12,9 @@ export default function PrivacyPage() {
         </p>
         <div className="mt-8 space-y-5 text-sm leading-relaxed text-muted-foreground">
           <p>
-            HelloEngineers respects your privacy and collects only the profile,
-            project, and job-application information you explicitly choose to
-            share with the engineering community.
+            Namaste Engineer respects your privacy and collects only the
+            profile, project, and job-application information you explicitly
+            choose to share with the engineering community.
           </p>
           <p>
             Your public profile (name, college, skills, projects, and XP) is
@@ -24,10 +24,10 @@ export default function PrivacyPage() {
           <p>
             For account deletion or data export requests, write to{" "}
             <a
-              href="mailto:support@helloengineers.in"
+              href="mailto:support@namasteengineer.in"
               className="text-primary hover:underline"
             >
-              support@helloengineers.in
+              support@namasteengineer.in
             </a>
             .
           </p>

@@ -33,7 +33,7 @@ export default function LoginPage() {
             Welcome back
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Sign in to your HelloEngineers account
+            Sign in to your Namaste Engineer account
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export default function LoginPage() {
         )}
 
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          New to HelloEngineers?{" "}
+          New to Namaste Engineer?{" "}
           <Link
             href="/signup"
             className="font-semibold text-primary hover:underline"

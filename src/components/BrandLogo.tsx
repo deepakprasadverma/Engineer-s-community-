@@ -19,11 +19,17 @@ export function BrandLogo({
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="HelloEngineers Logo"
+        aria-label="Namaste Engineer Logo"
         className="shrink-0"
       >
-        {/* Outer split circle arcs */}
-        <circle cx="32" cy="32" r="30" fill="#FFFFFF" stroke="#E4E4E7" strokeWidth="1.5" />
+        <circle
+          cx="32"
+          cy="32"
+          r="30"
+          fill="#FFFFFF"
+          stroke="#E4E4E7"
+          strokeWidth="1.5"
+        />
         <path
           d="M12 20C16.5 11.8 25.5 7 35 8.2C44.5 9.4 52 16 54.8 25"
           stroke="#F97316"
@@ -36,7 +42,6 @@ export function BrandLogo({
           strokeWidth="3.2"
           strokeLinecap="round"
         />
-        {/* Code bracket accent */}
         <path
           d="M27.5 15.5L24 18.5L27.5 21.5M36.5 15.5L40 18.5L36.5 21.5M33.5 14.5L30.5 22.5"
           stroke="#F97316"
@@ -44,7 +49,6 @@ export function BrandLogo({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Bold HE monogram */}
         <text
           x="32"
           y="39"
@@ -55,24 +59,23 @@ export function BrandLogo({
           fontFamily="Arial, sans-serif"
           letterSpacing="-0.5"
         >
-          HE
+          NE
         </text>
-        {/* Tiny HelloEngineers label inside emblem */}
         <text
           x="32"
           y="48.5"
           textAnchor="middle"
           fill="#F97316"
-          fontSize="5.4"
+          fontSize="4.6"
           fontWeight="700"
           fontFamily="Arial, sans-serif"
         >
-          HelloEngineers
+          Namaste Engineer
         </text>
       </svg>
       {showWordmark && (
         <span className="font-display text-base font-extrabold tracking-tight text-foreground">
-          Hello<span className="text-primary">Engineers</span>
+          Namaste <span className="text-primary">Engineer</span>
         </span>
       )}
     </span>
