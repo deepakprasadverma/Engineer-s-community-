@@ -133,7 +133,7 @@ export default function ProjectsPage() {
                     {project.category}
                   </span>
                   {project.lookingForTeam && (
-                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
                       Looking for team
                     </span>
                   )}

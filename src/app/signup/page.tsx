@@ -54,8 +54,8 @@ export default function SignupPage() {
         </div>
 
         {createdUsername ? (
-          <div className="mt-8 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-center text-emerald-800">
-            <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-600" />
+          <div className="mt-8 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center text-emerald-300">
+            <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-400" />
             <p className="mt-2 text-sm font-bold">
               Welcome aboard, {name || "Engineer"}!
             </p>

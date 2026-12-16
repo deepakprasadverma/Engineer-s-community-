@@ -26,8 +26,8 @@ export function BrandLogo({
           cx="32"
           cy="32"
           r="30"
-          fill="#FFFFFF"
-          stroke="#E4E4E7"
+          fill="#141418"
+          stroke="#2A2A32"
           strokeWidth="1.5"
         />
         <path
@@ -38,7 +38,7 @@ export function BrandLogo({
         />
         <path
           d="M52 44C47.5 52.2 38.5 57 29 55.8C19.5 54.6 12 48 9.2 39"
-          stroke="#0F172A"
+          stroke="#E4E4E7"
           strokeWidth="3.2"
           strokeLinecap="round"
         />
@@ -53,7 +53,7 @@ export function BrandLogo({
           x="32"
           y="39"
           textAnchor="middle"
-          fill="#09090B"
+          fill="#F5F5F5"
           fontSize="18"
           fontWeight="800"
           fontFamily="Arial, sans-serif"

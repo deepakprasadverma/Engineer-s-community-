@@ -104,8 +104,8 @@ export default function AmbassadorLeaderboardPage() {
             </p>
 
             {submitted ? (
-              <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-800">
-                <div className="flex items-center gap-2 text-sm font-bold">
+              <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-emerald-300">
+                <div className="flex items-center gap-2 text-sm font-bold text-emerald-400">
                   <CheckCircle2 className="h-5 w-5" />
                   Added to Campus Ambassadors!
                 </div>

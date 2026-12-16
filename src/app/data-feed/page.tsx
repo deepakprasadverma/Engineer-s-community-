@@ -146,8 +146,8 @@ export default function DataFeedPage() {
       </div>
 
       {notice && (
-        <div className="mb-6 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="mb-6 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-400">
+          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
           <span>{notice}</span>
           <Link href="/" className="ml-auto underline">
             View Homepage →

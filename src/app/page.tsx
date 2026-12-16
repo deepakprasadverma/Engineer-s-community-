@@ -68,23 +68,23 @@ const FEATURES = [
 function getRankVisuals(rank: number) {
   if (rank === 1) {
     return {
-      crownColor: "text-amber-500",
-      ringClass: "ring-2 ring-amber-400 ring-offset-2 ring-offset-card",
-      cardBorder: "border-amber-300/70",
+      crownColor: "text-amber-400",
+      ringClass: "ring-2 ring-amber-400/80 ring-offset-2 ring-offset-card",
+      cardBorder: "border-amber-400/45",
     };
   }
   if (rank === 2) {
     return {
-      crownColor: "text-slate-400",
-      ringClass: "ring-2 ring-slate-300 ring-offset-2 ring-offset-card",
-      cardBorder: "border-slate-300/70",
+      crownColor: "text-zinc-300",
+      ringClass: "ring-2 ring-zinc-400/70 ring-offset-2 ring-offset-card",
+      cardBorder: "border-zinc-400/35",
     };
   }
   if (rank === 3) {
     return {
-      crownColor: "text-orange-500",
-      ringClass: "ring-2 ring-orange-400 ring-offset-2 ring-offset-card",
-      cardBorder: "border-orange-300/70",
+      crownColor: "text-orange-400",
+      ringClass: "ring-2 ring-orange-400/80 ring-offset-2 ring-offset-card",
+      cardBorder: "border-orange-500/45",
     };
   }
   return {
@@ -365,8 +365,8 @@ export default function HomePage() {
                       <span
                         className={
                           job.type === "REMOTE"
-                            ? "shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-foreground"
-                            : "shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700"
+                            ? "shrink-0 rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-foreground"
+                            : "shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400"
                         }
                       >
                         {job.type}

@@ -190,8 +190,8 @@ export default function JobsPage() {
                   <span
                     className={
                       job.type === "REMOTE"
-                        ? "shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-semibold text-foreground"
-                        : "shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700"
+                        ? "shrink-0 rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-foreground"
+                        : "shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400"
                     }
                   >
                     {job.type}
@@ -270,7 +270,7 @@ export default function JobsPage() {
 
               <div className="mt-6">
                 {appliedJobIds[selectedJob.id] ? (
-                  <div className="flex h-11 items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 text-sm font-semibold text-emerald-700">
+                  <div className="flex h-11 items-center justify-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-sm font-semibold text-emerald-400">
                     <CheckCircle2 className="h-4 w-4" />
                     Application Submitted
                   </div>

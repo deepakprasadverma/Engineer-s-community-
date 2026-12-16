@@ -28,7 +28,7 @@ export function UserAvatar({
     const px = size === "lg" ? 64 : size === "md" ? 44 : 36;
     return (
       <div
-        className={`inline-flex items-center justify-center rounded-full bg-white ${ringClass}`}
+        className={`inline-flex items-center justify-center rounded-full bg-surface ${ringClass}`}
       >
         <BrandLogo size={px} />
       </div>

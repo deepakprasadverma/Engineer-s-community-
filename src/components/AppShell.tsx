@@ -39,21 +39,21 @@ const NAV_ITEMS = [
 export function AppShell({ children, title, subtitle }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [dark, setDark] = useState(false);
+  const [light, setLight] = useState(false);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    const isDark = document.documentElement.classList.contains("dark");
-    setDark(isDark);
+    const isLight = document.documentElement.classList.contains("light");
+    setLight(isLight);
   }, []);
 
-  const toggleDark = () => {
-    const next = !dark;
-    setDark(next);
+  const toggleTheme = () => {
+    const next = !light;
+    setLight(next);
     if (next) {
-      document.documentElement.classList.add("dark");
+      document.documentElement.classList.add("light");
     } else {
-      document.documentElement.classList.remove("dark");
+      document.documentElement.classList.remove("light");
     }
   };
 
@@ -118,12 +118,12 @@ export function AppShell({ children, title, subtitle }: AppShellProps) {
 
             <button
               type="button"
-              onClick={toggleDark}
+              onClick={toggleTheme}
               aria-label="Switch theme"
-              title={dark ? "Switch to light mode" : "Switch to dark mode"}
+              title={light ? "Switch to matte black theme" : "Switch to light theme"}
               className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
             >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {light ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
 
             <Link
