@@ -7,7 +7,6 @@ import {
   Briefcase,
   Code2,
   Crown,
-  Database,
   MapPin,
   MessageSquare,
   Trophy,
@@ -212,15 +211,14 @@ export default function HomePage() {
             <div className="mx-auto mt-8 max-w-2xl px-4 text-center">
               <div className="rounded-xl border border-dashed border-border bg-card p-8">
                 <p className="text-sm font-medium text-muted-foreground">
-                  No engineers added yet. Feed real engineers to populate the
-                  live leaderboard.
+                  No engineers added yet. Join to appear on the live
+                  leaderboard.
                 </p>
                 <Link
-                  href="/data-feed"
+                  href="/signup"
                   className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground"
                 >
-                  <Database className="h-3.5 w-3.5" />
-                  Feed Live Data
+                  Join Free
                 </Link>
               </div>
             </div>
@@ -495,11 +493,10 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/data-feed"
-              className="inline-flex h-12 items-center gap-2 rounded-lg border border-border bg-background px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted/60"
+              href="/login"
+              className="inline-flex h-12 items-center rounded-lg border border-border bg-background px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted/60"
             >
-              <Database className="h-4 w-4 text-primary" />
-              Feed Real Data
+              Sign In
             </Link>
           </div>
         </section>

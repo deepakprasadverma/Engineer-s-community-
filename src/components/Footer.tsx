@@ -182,14 +182,6 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/data-feed"
-                  className="font-medium text-primary transition-colors hover:underline"
-                >
-                  Feed Live Data
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/signup"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >

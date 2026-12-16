@@ -95,15 +95,11 @@ export default function LeaderboardPage() {
       <div className="overflow-hidden rounded-2xl border border-border bg-card">
         {sortedUsers.length === 0 ? (
           <div className="p-10 text-center text-sm text-muted-foreground">
-            No engineers yet. Feed engineers via{" "}
-            <Link href="/data-feed" className="text-primary underline">
-              Feed Data
-            </Link>{" "}
-            or{" "}
+            No engineers yet.{" "}
             <Link href="/signup" className="text-primary underline">
-              Sign Up
-            </Link>
-            .
+              Create a profile
+            </Link>{" "}
+            to join the leaderboard.
           </div>
         ) : (
           <div className="divide-y divide-border">

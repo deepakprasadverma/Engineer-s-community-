@@ -33,10 +33,10 @@ export default function UserProfilePage() {
               View Leaderboard
             </Link>
             <Link
-              href="/data-feed"
+              href="/explore"
               className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"
             >
-              Feed Engineer Data
+              Explore Engineers
             </Link>
           </div>
         </div>

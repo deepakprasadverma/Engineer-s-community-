@@ -17,6 +17,7 @@ import {
   JobOpportunity,
   LeaderboardUser,
   ProjectItem,
+  TeamItem,
 } from "@/data/community";
 
 const STORAGE_KEY = "namaste_engineer_live_data_v1";
@@ -55,6 +56,7 @@ interface CommunityContextValue extends CommunityState {
     bio?: string;
     xp?: number;
   }) => LeaderboardUser;
+  updateEngineerXp: (username: string, delta: number) => void;
   removeEngineer: (username: string) => void;
   addJob: (input: {
     title: string;
@@ -64,6 +66,7 @@ interface CommunityContextValue extends CommunityState {
     salary: string;
     skills: string[];
     description: string;
+    isBrandFeatured?: boolean;
   }) => JobOpportunity;
   applyToJob: (jobId: string) => void;
   removeJob: (jobId: string) => void;
@@ -91,6 +94,7 @@ interface CommunityContextValue extends CommunityState {
     description: string;
   }) => HackathonItem;
   registerHackathon: (hackathonId: string) => void;
+  removeHackathon: (hackathonId: string) => void;
   addDiscussion: (input: {
     title: string;
     body: string;
@@ -100,11 +104,23 @@ interface CommunityContextValue extends CommunityState {
     tags?: string[];
   }) => DiscussionItem;
   toggleUpvoteDiscussion: (discussionId: string) => void;
+  removeDiscussion: (discussionId: string) => void;
   addAmbassador: (input: {
     name: string;
     college: string;
     points?: number;
   }) => Ambassador;
+  removeAmbassador: (username: string) => void;
+  addTeam: (input: {
+    name: string;
+    lead: string;
+    college: string;
+    needed: string[];
+    stack: string[];
+    members: string;
+  }) => TeamItem;
+  removeTeam: (teamId: string) => void;
+  importCommunityState: (nextState: CommunityState) => void;
   clearAllData: () => void;
   resetSampleData: () => void;
   starredProjectIds: Record<string, boolean>;
@@ -139,21 +155,14 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
-          if (parsed.state) {
-            setState(parsed.state);
-          }
-          if (parsed.starredProjectIds) {
+          if (parsed.state) setState(parsed.state);
+          if (parsed.starredProjectIds)
             setStarredProjectIds(parsed.starredProjectIds);
-          }
-          if (parsed.appliedJobIds) {
-            setAppliedJobIds(parsed.appliedJobIds);
-          }
-          if (parsed.registeredHackathonIds) {
+          if (parsed.appliedJobIds) setAppliedJobIds(parsed.appliedJobIds);
+          if (parsed.registeredHackathonIds)
             setRegisteredHackathonIds(parsed.registeredHackathonIds);
-          }
-          if (parsed.upvotedDiscussionIds) {
+          if (parsed.upvotedDiscussionIds)
             setUpvotedDiscussionIds(parsed.upvotedDiscussionIds);
-          }
         }
       }
     } catch {
@@ -191,7 +200,11 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
   const recomputeRanks = (engineers: LeaderboardUser[]) => {
     return [...engineers]
       .sort((a, b) => b.xp - a.xp)
-      .map((u, idx) => ({ ...u, rank: idx + 1 }));
+      .map((u, idx) => ({
+        ...u,
+        rank: idx + 1,
+        level: Math.max(1, Math.floor(u.xp / 500) + 1),
+      }));
   };
 
   const addEngineer = useCallback(
@@ -241,6 +254,19 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
     [state.engineers]
   );
 
+  const updateEngineerXp = useCallback((username: string, delta: number) => {
+    setState((prev) => ({
+      ...prev,
+      engineers: recomputeRanks(
+        prev.engineers.map((e) =>
+          e.username === username
+            ? { ...e, xp: Math.max(0, e.xp + delta) }
+            : e
+        )
+      ),
+    }));
+  }, []);
+
   const removeEngineer = useCallback((username: string) => {
     setState((prev) => ({
       ...prev,
@@ -259,6 +285,7 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
       salary: string;
       skills: string[];
       description: string;
+      isBrandFeatured?: boolean;
     }) => {
       const job: JobOpportunity = {
         id: `job-${Date.now()}`,
@@ -270,6 +297,7 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
         posted: "Just now",
         skills: input.skills.length > 0 ? input.skills : ["Engineering"],
         monogram: getInitials(input.company),
+        isBrandFeatured: input.isBrandFeatured,
         description: input.description.trim(),
         applicants: 0,
       };
@@ -314,7 +342,9 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
       category?: string;
       repoUrl?: string;
     }) => {
-      const authorUsername = slugifyUsername(input.author || "namaste_engineer");
+      const authorUsername = slugifyUsername(
+        input.author || "namaste_engineer"
+      );
       const project: ProjectItem = {
         id: `proj-${Date.now()}`,
         title: input.title.trim(),
@@ -412,6 +442,13 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
     [registeredHackathonIds]
   );
 
+  const removeHackathon = useCallback((hackathonId: string) => {
+    setState((prev) => ({
+      ...prev,
+      hackathons: prev.hackathons.filter((h) => h.id !== hackathonId),
+    }));
+  }, []);
+
   const addDiscussion = useCallback(
     (input: {
       title: string;
@@ -460,6 +497,13 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
     [upvotedDiscussionIds]
   );
 
+  const removeDiscussion = useCallback((discussionId: string) => {
+    setState((prev) => ({
+      ...prev,
+      discussions: prev.discussions.filter((d) => d.id !== discussionId),
+    }));
+  }, []);
+
   const addAmbassador = useCallback(
     (input: { name: string; college: string; points?: number }) => {
       const ambassador: Ambassador = {
@@ -482,6 +526,54 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
     },
     [state.ambassadors.length]
   );
+
+  const removeAmbassador = useCallback((username: string) => {
+    setState((prev) => {
+      const next = prev.ambassadors
+        .filter((a) => a.username !== username)
+        .sort((a, b) => b.points - a.points)
+        .map((a, idx) => ({ ...a, rank: idx + 1 }));
+      return { ...prev, ambassadors: next };
+    });
+  }, []);
+
+  const addTeam = useCallback(
+    (input: {
+      name: string;
+      lead: string;
+      college: string;
+      needed: string[];
+      stack: string[];
+      members: string;
+    }) => {
+      const team: TeamItem = {
+        id: `team-${Date.now()}`,
+        name: input.name.trim(),
+        lead: input.lead.trim() || "Team Lead",
+        college: input.college.trim() || "Namaste Engineer",
+        needed: input.needed.length > 0 ? input.needed : ["Builder"],
+        stack: input.stack.length > 0 ? input.stack : ["TypeScript"],
+        members: input.members.trim() || "1 / 4",
+      };
+      setState((prev) => ({
+        ...prev,
+        teams: [team, ...prev.teams],
+      }));
+      return team;
+    },
+    []
+  );
+
+  const removeTeam = useCallback((teamId: string) => {
+    setState((prev) => ({
+      ...prev,
+      teams: prev.teams.filter((t) => t.id !== teamId),
+    }));
+  }, []);
+
+  const importCommunityState = useCallback((nextState: CommunityState) => {
+    setState(nextState);
+  }, []);
 
   const clearAllData = useCallback(() => {
     setState({
@@ -534,6 +626,7 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
     ...state,
     isHydrated,
     addEngineer,
+    updateEngineerXp,
     removeEngineer,
     addJob,
     applyToJob,
@@ -543,9 +636,15 @@ export function CommunityProvider({ children }: { children: React.ReactNode }) {
     removeProject,
     addHackathon,
     registerHackathon,
+    removeHackathon,
     addDiscussion,
     toggleUpvoteDiscussion,
+    removeDiscussion,
     addAmbassador,
+    removeAmbassador,
+    addTeam,
+    removeTeam,
+    importCommunityState,
     clearAllData,
     resetSampleData,
     starredProjectIds,
